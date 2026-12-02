@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monaco Editor Base · V2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="./styles/index.css" rel="stylesheet">
+</head>
+<body>
+    <main class="container-fluid p-3">
+        <div class="row align-items-center g-2 mb-3">
+            <div class="col-auto">
+                <label for="jsonFile" class="form-label mb-0">JSON file</label>
+            </div>
+            <div class="col">
+                <input id="jsonFile" class="form-control form-control-sm" type="file" accept=".json,application/json">
+            </div>
+            <div class="col-auto">
+                <span id="fileName" class="small text-secondary">sample.json</span>
+            </div>
+        </div>
+
+        <section class="editor-panel">
+            <div id="editor" aria-label="JSON editor"></div>
+        </section>
+
+        <div class="d-flex justify-content-between align-items-center mt-2">
+            <span id="status" class="form-text" role="status">Loading Monaco and JSON worker…</span>
+            <span id="validation" class="form-text text-secondary">JSON validation enabled</span>
+        </div>
+    </main>
+    <script type="module" src="./js/index.js"></script>
+</body>
+</html>

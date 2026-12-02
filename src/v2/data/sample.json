@@ -1,0 +1,11 @@
+{
+    "project": "monaco-editor-base",
+    "version": "v2",
+    "description": "A JSON document edited by Monaco.",
+    "features": [
+        "ESM",
+        "Vite bundled workers",
+        "JSON language validation"
+    ],
+    "active": true
+}

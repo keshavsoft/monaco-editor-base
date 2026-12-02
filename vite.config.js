@@ -1,11 +1,17 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+    root: 'src/v2',
     base: './',
     server: {
-        open: '/samples/v1/single/'
+        open: '/'
     },
     worker: {
         format: 'es'
+    },
+    build: {
+        outDir: '../../dist',
+        emptyOutDir: true,
+        sourcemap: true
     }
 });
