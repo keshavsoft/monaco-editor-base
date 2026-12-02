@@ -1,0 +1,12 @@
+{
+    "project": "monaco-editor-base",
+    "version": "v3",
+    "architecture": "instruction-driven",
+    "features": [
+        "Monaco Editor",
+        "JSON language worker",
+        "Named bindings",
+        "Nested event actions"
+    ],
+    "active": true
+}

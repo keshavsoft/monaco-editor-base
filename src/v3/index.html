@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monaco Editor Base · V3</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="./styles/index.css" rel="stylesheet">
+</head>
+<body>
+    <main class="container-fluid p-3">
+        <div class="row align-items-center g-2 mb-3">
+            <div class="col-auto">
+                <label for="selectFile" class="form-label mb-0">JSON file</label>
+            </div>
+            <div class="col">
+                <input id="selectFile" class="form-control form-control-sm" type="file" accept=".json,application/json">
+            </div>
+            <div class="col-auto">
+                <span id="fileName" class="small text-secondary">initial.json</span>
+            </div>
+        </div>
+        <section class="editor-panel">
+            <div id="monacoEditor" aria-label="JSON editor"></div>
+        </section>
+        <div class="d-flex justify-content-between mt-2">
+            <span id="status" class="form-text" role="status">Starting application…</span>
+            <span class="form-text text-secondary">JSON language support</span>
+        </div>
+    </main>
+
+    <script>
+        window.require = { paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs' } };
+        window.MonacoEnvironment = {
+            getWorkerUrl: function () {
+                const workerMain = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js';
+                const workerSource = "self.MonacoEnvironment = { baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/' }; importScripts('" + workerMain + "');";
+                return 'data:text/javascript;charset=utf-8,' + encodeURIComponent(workerSource);
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script type="module" src="./index.js"></script>
+</body>
+</html>

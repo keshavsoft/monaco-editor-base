@@ -1,0 +1,5 @@
+{
+    "initializeMonaco": "initializeMonaco",
+    "loadInitialJson": "loadInitialJson",
+    "addListeners": "addListeners"
+}
